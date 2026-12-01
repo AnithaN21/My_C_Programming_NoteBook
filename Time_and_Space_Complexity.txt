@@ -1,0 +1,112 @@
+Growth of Functions(BIG-O NOTATION)
+----------------------------------------
+1. Time Complexity
+----------------------
+Time Complexity tells how much time an algorithm takes to run depending on input size (n).
+
+It does NOT measure actual time(seconds).
+It measures number of operations performed by the algorithm.
+
+Best --> O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) <-- worst
+
+O(1)      --> Constant
+O(log n)  --> Logarithmic
+O(n)      --> Linear
+O(n log n)--> Linear Logarithmic
+O(n²)     --> Quadratic
+O(n³)     --> Cubic
+O(2ⁿ)     --> Exponential 
+
+Example:
+-------------
+for(int i=0;i<n;i++)
+{
+    printf("%d",i);
+}
+
+If n = 5
+
+Loop runs 5 times.
+
+
+So operations increase proportionally with n.
+
+Time Complexity = O(n)
+
+Example 1 – Constant Time
+-------------------------
+int a = arr[5];
+Only one operation.
+Time Complexity  --> O(1)
+
+Example 2 – Linear Time
+-------------------------
+for(int i=0;i<n;i++)
+{
+    printf("%d",arr[i]);
+}
+Loop runs n times
+Time Complexity  --> O(n)
+
+Example 3 – Quadratic Time
+-----------------------------
+for(int i=0;i<n;i++)
+{
+    for(int j=0;j<n;j++)
+    {
+        printf("%d",arr[i]);
+    }
+}
+Outer loop = n
+Inner loop = n
+
+Total operations --> n × n = n²
+
+Time Complexity --> O(n²)
+
+Example 4 – Logarithmic Time
+--------------------------------
+Binary Search divides array into half every step.
+Example for n = 16
+16 --> 8 --> 4 --> 2 --> 1
+
+Steps = log₂ n
+
+Time Complexity --> O(log n)
+
+
+2. Space Complexity
+------------------------
+Space Complexity means how much memory an algorithm uses.
+
+It includes --> Input space + Auxiliary space
+
+Auxiliary space = extra memory used by algorithm
+
+Example
+-----------
+int sum = 0;
+for(int i=0;i<n;i++)
+{
+    sum = sum + arr[i];
+}
+
+Extra variables used
+
+sum
+i
+
+Memory used is constant
+
+Space Complexity
+
+O(1)
+
+Example 2
+int b[n];
+
+Extra array of size n
+
+Space Complexity
+
+O(n)
