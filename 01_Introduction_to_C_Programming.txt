@@ -1,0 +1,91 @@
+INTRODUCTION TO C PROGRAMMING
+=============================
+
+1. What is C?
+-------------
+C is a general-purpose, procedural programming language. It is widely used to
+learn programming fundamentals and to develop operating systems, embedded
+systems and other performance-oriented software.
+
+2. Important features
+---------------------
+- Simple and structured
+- Fast execution
+- Supports functions and modular programming
+- Provides pointers for memory access
+- Portable across many platforms with suitable compilers
+
+3. Basic steps to run a C program
+---------------------------------
+1. Write the source code in a file with .c extension.
+2. Compile the program using a C compiler.
+3. Fix compilation errors, if any.
+4. Run the generated executable.
+5. Check the output.
+
+4. First C program
+------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    printf("Hello, World!");
+    return 0;
+}
+
+OUTPUT:
+Hello, World!
+
+5. Understanding each line
+--------------------------
+#include <stdio.h>
+    Includes the standard input/output header. It provides functions such as
+    printf() and scanf().
+
+int main()
+    The main function is the entry point of a hosted C program.
+
+{
+    Marks the beginning of the function body.
+
+printf("Hello, World!");
+    Displays text on the screen.
+
+return 0;
+    Ends main and indicates successful program completion.
+
+}
+    Marks the end of the function body.
+
+6. Comments
+-----------
+Comments explain code. The compiler does not execute comments.
+
+Single-line comment:
+    // This is a comment
+
+Multi-line comment:
+    /*
+       This is a
+       multi-line comment
+    */
+
+7. Example: print multiple lines
+---------------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    printf("Name: Anitha\n");
+    printf("Course: C Programming\n");
+    printf("Welcome to programming!");
+    return 0;
+}
+
+OUTPUT:
+Name: Anitha
+Course: C Programming
+Welcome to programming!
+
