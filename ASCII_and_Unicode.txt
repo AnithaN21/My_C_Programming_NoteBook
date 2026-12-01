@@ -1,0 +1,395 @@
+ASCII AND UNICODE
+=================
+
+1. WHY DO WE NEED CHARACTER CODES?
+----------------------------------
+Computers store information as bits (0s and 1s). To represent text, each
+character is associated with a numeric code. ASCII and Unicode are two
+important character-representation standards.
+
+2. ASCII - AMERICAN STANDARD CODE FOR INFORMATION INTERCHANGE
+-------------------------------------------------------------
+Definition:
+ASCII is a character encoding standard used to represent English letters,
+digits, punctuation marks, symbols and control characters.
+
+Standard ASCII uses 7 bits.
+Number of codes = 2^7 = 128.
+Code range = 0 to 127.
+
+Important ranges:
+0-31    Control characters
+32      Space
+48-57   Digits 0-9
+65-90   Uppercase letters A-Z
+97-122  Lowercase letters a-z
+127     DEL (delete control code)
+
+Important values:
+Character    Decimal value
+---------    -------------
+SPACE        32
+'0'          48
+'1'          49
+'9'          57
+'A'          65
+'B'          66
+'Z'          90
+'a'          97
+'b'          98
+'z'          122
+
+Remember:
+- ASCII value of character '5' is 53, not 5.
+- ASCII value of 'A' is 65; ASCII value of 'a' is 97.
+- The difference between uppercase and lowercase English letters is 32.
+
+3. PRINTABLE ASCII TABLE (32 TO 126)
+-----------------------------------
+Decimal  Character       Decimal  Character
+32       SPACE           80       P
+33       !               81       Q
+34       "               82       R
+35       #               83       S
+36       $               84       T
+37       %               85       U
+38       &               86       V
+39       '               87       W
+40       (               88       X
+41       )               89       Y
+42       *               90       Z
+43       +               91       [
+44       ,               92       \
+45       -               93       ]
+46       .               94       ^
+47       /               95       _
+48       0               96       `
+49       1               97       a
+50       2               98       b
+51       3               99       c
+52       4               100      d
+53       5               101      e
+54       6               102      f
+55       7               103      g
+56       8               104      h
+57       9               105      i
+58       :               106      j
+59       ;               107      k
+60       <               108      l
+61       =               109      m
+62       >               110      n
+63       ?               111      o
+64       @               112      p
+65       A               113      q
+66       B               114      r
+67       C               115      s
+68       D               116      t
+69       E               117      u
+70       F               118      v
+71       G               119      w
+72       H               120      x
+73       I               121      y
+74       J               122      z
+75       K               123      {
+76       L               124      |
+77       M               125      }
+78       N               126      ~
+79       O
+
+4. PRINT A CHARACTER AND ITS ASCII-COMPATIBLE VALUE IN C
+--------------------------------------------------------
+Definition:
+In C, a character constant such as 'A' has type int. On ASCII-compatible
+systems, its numeric value is the ASCII code for that character.
+
+SYNTAX / EXAMPLE:
+    char ch = 'A';
+    printf("%c", ch);  // prints the character
+    printf("%d", ch);  // prints its numeric value on ASCII-compatible systems
+
+PROGRAM:
+#include <stdio.h>
+
+int main()
+{
+    char ch = 'A';
+
+    printf("Character = %c\n", ch);
+    printf("Numeric code = %d\n", ch);
+
+    return 0;
+}
+
+OUTPUT on an ASCII-compatible system:
+Character = A
+Numeric code = 65
+
+Note: The C language does not require all systems to use ASCII. The numeric
+values in these ASCII examples apply to ASCII-compatible systems, which are
+used by most modern desktop environments.
+
+5. PRINT ASCII-COMPATIBLE VALUES FROM A TO Z
+-------------------------------------------
+PROGRAM:
+#include <stdio.h>
+
+int main()
+{
+    char ch;
+
+    for (ch = 'A'; ch <= 'Z'; ch++)
+    {
+        printf("%c = %d\n", ch, ch);
+    }
+
+    return 0;
+}
+
+OUTPUT (beginning and end):
+A = 65
+B = 66
+C = 67
+...
+Z = 90
+
+6. PRINT NUMBERS FROM 0 TO 127
+------------------------------
+PROGRAM:
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    for (i = 0; i <= 127; i++)
+    {
+        printf("%d\n", i);
+    }
+
+    return 0;
+}
+
+OUTPUT:
+Prints decimal values from 0 through 127. Many values are control codes and
+do not display as visible characters.
+
+7. CHARACTER ARITHMETIC
+-----------------------
+On ASCII-compatible systems, English letters have consecutive numeric codes.
+
+Example:
+'A' + 1 gives the code for 'B'.
+'A' + 2 gives the code for 'C'.
+
+PROGRAM:
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    for (i = 0; i < 5; i++)
+    {
+        printf("%c ", 'A' + i);
+    }
+
+    return 0;
+}
+
+OUTPUT:
+A B C D E
+
+8. ALPHABET PATTERN USING CHARACTER ARITHMETIC
+----------------------------------------------
+PROGRAM:
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j <= i; j++)
+        {
+            printf("%c ", 'A' + j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+OUTPUT:
+A
+A B
+A B C
+A B C D
+
+9. UNICODE
+-----------
+Definition:
+Unicode is a universal character set that assigns a unique code point to
+characters used in many writing systems, along with punctuation, symbols
+and emoji.
+
+Unicode supports characters from English, Telugu, Hindi, Tamil, Arabic and
+many other languages.
+
+A Unicode code point is written in hexadecimal with the prefix U+.
+
+Examples:
+Character       Unicode code point
+---------       -------------------
+A               U+0041
+B               U+0042
+a               U+0061
+0               U+0030
+Telugu అ        U+0C05
+Telugu ఆ        U+0C06
+₹               U+20B9
+©               U+00A9
+✓               U+2713
+★               U+2605
+😀              U+1F600
+😂              U+1F602
+😊              U+1F60A
+💜              U+1F49C
+🚀              U+1F680
+🎉              U+1F389
+
+10. RELATIONSHIP BETWEEN ASCII AND UNICODE
+------------------------------------------
+The first 128 Unicode code points (U+0000 to U+007F) correspond to standard
+ASCII characters.
+
+For example:
+ASCII 'A' = decimal 65.
+Unicode 'A' = U+0041.
+
+ASCII has 128 standard codes. Unicode includes code points for characters
+from many languages and symbol sets.
+
+11. WHAT IS UTF-8?
+------------------
+Unicode defines code points. UTF-8 is one way to encode Unicode code points
+as bytes.
+
+UTF-8 uses a variable number of bytes:
+U+0000 to U+007F       1 byte
+U+0080 to U+07FF       2 bytes
+U+0800 to U+FFFF       3 bytes
+U+10000 to U+10FFFF    4 bytes
+
+Examples:
+- A (U+0041) uses 1 byte in UTF-8.
+- Many Telugu characters use 3 bytes in UTF-8.
+- Many emoji use 4 bytes in UTF-8.
+
+Do not confuse:
+Unicode = defines code points for characters.
+UTF-8   = encodes those code points into bytes.
+
+12. PRINTING UNICODE CHARACTERS IN C
+------------------------------------
+C supports universal character names in string and character literals.
+
+\uXXXX       represents a code point written with 4 hexadecimal digits.
+\UXXXXXXXX   represents a code point written with 8 hexadecimal digits.
+
+Examples:
+\u20B9       Indian Rupee sign
+\u2713       Check mark
+\U0001F600   Grinning face emoji
+\U0001F49C   Purple heart emoji
+
+13. PRINT SYMBOLS USING UNICODE CODE POINTS
+-------------------------------------------
+PROGRAM:
+#include <stdio.h>
+#include <locale.h>
+
+int main()
+{
+    setlocale(LC_ALL, "");
+
+    printf("Rupee: \u20B9\n");
+    printf("Check mark: \u2713\n");
+    printf("Star: \u2605\n");
+    printf("Smile: \U0001F600\n");
+    printf("Purple heart: \U0001F49C\n");
+
+    return 0;
+}
+
+EXPECTED DISPLAY:
+Rupee: ₹
+Check mark: ✓
+Star: ★
+Smile: 😀
+Purple heart: 💜
+
+14. PRINT DIFFERENT EMOJIS IN C
+-------------------------------
+PROGRAM:
+#include <stdio.h>
+#include <locale.h>
+
+int main()
+{
+    setlocale(LC_ALL, "");
+
+    printf("Grinning face: \U0001F600\n");
+    printf("Face with tears of joy: \U0001F602\n");
+    printf("Smiling face: \U0001F60A\n");
+    printf("Purple heart: \U0001F49C\n");
+    printf("Rocket: \U0001F680\n");
+    printf("Party popper: \U0001F389\n");
+
+    return 0;
+}
+
+EXPECTED DISPLAY:
+Grinning face: 😀
+Face with tears of joy: 😂
+Smiling face: 😊
+Purple heart: 💜
+Rocket: 🚀
+Party popper: 🎉
+
+15. REQUIREMENTS FOR DISPLAYING UNICODE AND EMOJI
+-------------------------------------------------
+A program may compile successfully but the terminal may not display a
+character correctly. Display depends on the environment:
+
+- Use a compiler that supports the universal character names shown above.
+- Save the source file in a suitable source encoding, commonly UTF-8.
+- Use a terminal with Unicode support.
+- Use a font that contains the required character glyph.
+- Configure the console output encoding and locale suitably.
+
+setlocale(LC_ALL, "") requests the program locale from the environment. It
+does not guarantee that every terminal can display emoji.
+
+If an emoji appears as a box, question mark or blank space, the issue may be
+terminal, font or encoding support rather than the code point itself.
+
+A C char stores one byte. It cannot hold every Unicode character or emoji
+as a single char. UTF-8 characters may occupy multiple bytes.
+
+16. ASCII VS UNICODE VS UTF-8
+-----------------------------
+ASCII:
+- Standard ASCII has 128 codes (0 to 127).
+- Uses 7 bits.
+- Covers basic English letters, digits, punctuation and control codes.
+
+Unicode:
+- Assigns code points to characters from many languages and symbol sets.
+- Code points are written as U+ followed by hexadecimal digits.
+
+UTF-8:
+- A variable-length encoding of Unicode.
+- Uses 1 to 4 bytes per code point.
+- Is widely used for web pages and text files.
+
