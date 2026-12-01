@@ -1,0 +1,102 @@
+BASIC SYNTAX AND DATA TYPES
+===========================
+
+1. Definition
+-------------
+A data type tells the compiler what kind of value a variable can store and
+helps determine the memory representation and operations allowed on it.
+
+2. Variables
+------------
+A variable is a named memory location used to store a value that can change
+during program execution.
+
+SYNTAX:
+    data_type variable_name;
+
+EXAMPLES:
+    int age;
+    float percentage;
+    char grade;
+
+3. Rules for naming variables
+-----------------------------
+- A variable name can contain letters, digits and underscore.
+- It must not begin with a digit.
+- Spaces are not allowed.
+- C keywords cannot be used as variable names.
+- C is case-sensitive: total and Total are different names.
+
+4. Basic data types
+-------------------
+Type       Typical use                  Example
+----       -----------                  -------
+int        Whole numbers                 int age = 18;
+float      Decimal values                float price = 25.5f;
+double     More precision for decimals   double pi = 3.14159;
+char       A character                   char grade = 'A';
+
+Note: Exact sizes are implementation-dependent. Use sizeof to check on the
+computer being used.
+
+5. Declaration and initialization
+----------------------------------
+Declaration:
+    int marks;
+
+Initialization:
+    int marks = 95;
+
+Assignment after declaration:
+    marks = 98;
+
+6. Constants
+------------
+A constant is a value that should not be changed after it is defined.
+
+SYNTAX:
+    const data_type NAME = value;
+
+EXAMPLE:
+    const float PI = 3.14f;
+
+7. sizeof operator
+------------------
+sizeof gives the size in bytes of a type or object.
+
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int age = 20;
+    float height = 5.7f;
+    char grade = 'A';
+
+    printf("Age = %d\n", age);
+    printf("Height = %.1f\n", height);
+    printf("Grade = %c\n", grade);
+    printf("Size of int = %zu bytes\n", sizeof(int));
+    return 0;
+}
+
+SAMPLE OUTPUT (sizes can vary):
+Age = 20
+Height = 5.7
+Grade = A
+Size of int = 4 bytes
+
+8. Format specifiers
+--------------------
+%d or %i  - int
+%f        - float when printed with printf
+%lf       - double with printf (printf uses %f for double; scanf uses %lf)
+%c        - char
+%zu       - size_t, the type returned by sizeof
+
+9. Practice questions
+---------------------
+1. Declare variables for age, height, grade and salary.
+2. Read two integers and print them.
+3. Use const to store the value of PI and calculate a circle's area.
+4. Print the sizes of int, char, float and double using sizeof.

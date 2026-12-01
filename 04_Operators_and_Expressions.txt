@@ -1,0 +1,132 @@
+OPERATORS AND EXPRESSIONS
+=========================
+
+1. Definition
+-------------
+An operator is a symbol that performs an operation on one or more operands.
+An expression is a combination of operands and operators that produces a value.
+
+2. Arithmetic operators
+-----------------------
++   Addition
+-   Subtraction
+*   Multiplication
+/   Division
+%   Remainder (modulus; used with integer operands)
+
+EXAMPLE:
+    int a = 10, b = 3;
+    a + b = 13
+    a - b = 7
+    a * b = 30
+    a / b = 3
+    a % b = 1
+
+Integer division discards the fractional part.
+
+3. Relational operators
+-----------------------
+==  Equal to
+!=  Not equal to
+>   Greater than
+<   Less than
+>=  Greater than or equal to
+<=  Less than or equal to
+
+They produce 1 for true and 0 for false in C expressions.
+
+4. Logical operators
+--------------------
+&&  Logical AND - true when both conditions are true
+||  Logical OR  - true when at least one condition is true
+!   Logical NOT - reverses the truth value
+
+5. Assignment operators
+-----------------------
+=   Assign
++=  Add and assign
+-=  Subtract and assign
+*=  Multiply and assign
+/=  Divide and assign
+%=  Remainder and assign
+
+Example:
+    int x = 10;
+    x += 5;   // same effect as x = x + 5;
+    // x is now 15
+
+6. Increment and decrement
+--------------------------
+++  Increments a variable by 1
+--  Decrements a variable by 1
+
+Pre-increment:  ++x (increment, then use the value)
+Post-increment: x++ (use the value, then increment)
+
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int x = 5;
+    printf("Post-increment = %d\n", x++);
+    printf("After post-increment = %d\n", x);
+
+    printf("Pre-increment = %d\n", ++x);
+    printf("Final x = %d\n", x);
+    return 0;
+}
+
+OUTPUT:
+Post-increment = 5
+After post-increment = 6
+Pre-increment = 7
+Final x = 7
+
+7. Conditional operator
+-----------------------
+Syntax:
+    condition ? expression1 : expression2;
+
+Example:
+    int max = (a > b) ? a : b;
+
+8. Operator precedence
+---------------------
+Precedence determines which operator is evaluated first. Parentheses can make
+the intended order clear.
+
+Example:
+    int result = 2 + 3 * 4;     // 14
+    int result2 = (2 + 3) * 4;  // 20
+
+9. Program: simple calculator operations
+-----------------------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int a = 10, b = 3;
+
+    printf("Addition = %d\n", a + b);
+    printf("Subtraction = %d\n", a - b);
+    printf("Multiplication = %d\n", a * b);
+    printf("Division = %d\n", a / b);
+    printf("Remainder = %d\n", a % b);
+    return 0;
+}
+
+OUTPUT:
+Addition = 13
+Subtraction = 7
+Multiplication = 30
+Division = 3
+Remainder = 1
+
+10. Practice questions
+----------------------
+1. Read two integers and print all arithmetic results.
+2. Check whether a number is divisible by 5.
+3. Find the largest of two numbers using the conditional operator.
+4. Predict the output of pre-increment and post-increment expressions.

@@ -1,0 +1,210 @@
+CONTROL STATEMENTS - LOOPS
+==========================
+
+1. Definition
+-------------
+Control statements change the normal flow of program execution. Loops repeat
+a block of code while a condition allows it.
+
+2. for loop
+-----------
+Used when the number of repetitions is known or controlled by a counter.
+
+SYNTAX:
+    for (initialization; condition; update)
+    {
+        statements;
+    }
+
+PROGRAM: Print 1 to 5
+---------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    for (i = 1; i <= 5; i++)
+    {
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+
+OUTPUT:
+1 2 3 4 5
+
+3. while loop
+-------------
+The condition is checked before each iteration. It may execute zero times.
+
+SYNTAX:
+    initialization;
+    while (condition)
+    {
+        statements;
+        update;
+    }
+
+PROGRAM: Sum of first 5 natural numbers
+---------------------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int i = 1, sum = 0;
+
+    while (i <= 5)
+    {
+        sum = sum + i;
+        i++;
+    }
+
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+
+OUTPUT:
+Sum = 15
+
+4. do-while loop
+----------------
+The body executes first and the condition is checked afterward. Therefore,
+the loop body executes at least once.
+
+SYNTAX:
+    do
+    {
+        statements;
+    } while (condition);
+
+PROGRAM: Display a menu once and repeat while choice is 1
+---------------------------------------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        printf("Welcome to the program\n");
+        printf("Enter 1 to continue, 0 to stop: ");
+        scanf("%d", &choice);
+    } while (choice == 1);
+
+    printf("Program ended\n");
+    return 0;
+}
+
+SAMPLE INPUT:
+1
+0
+
+OUTPUT:
+Welcome to the program
+Enter 1 to continue, 0 to stop: 1
+Welcome to the program
+Enter 1 to continue, 0 to stop: 0
+Program ended
+
+5. Nested loops
+---------------
+A loop inside another loop is called a nested loop.
+
+PROGRAM: Print a 3 by 3 star square
+-----------------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for (i = 1; i <= 3; i++)
+    {
+        for (j = 1; j <= 3; j++)
+        {
+            printf("* ");
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+OUTPUT:
+* * *
+* * *
+* * *
+
+6. Jump statements
+------------------
+break:
+    Immediately exits the nearest enclosing loop or switch.
+
+continue:
+    Skips the remaining statements in the current iteration and proceeds
+    to the next iteration.
+
+return:
+    Ends the current function and optionally sends a value back.
+
+7. break example
+----------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    for (i = 1; i <= 5; i++)
+    {
+        if (i == 3)
+            break;
+
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+
+OUTPUT:
+1 2
+
+8. continue example
+-------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    for (i = 1; i <= 5; i++)
+    {
+        if (i == 3)
+            continue;
+
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+
+OUTPUT:
+1 2 4 5
+
+9. Practice questions
+---------------------
+1. Print numbers from 1 to n.
+2. Find the sum of digits of a number.
+3. Reverse a number.
+4. Find the factorial of a number.
+5. Print multiplication table for a given number.
+6. Print a right-angled triangle star pattern.

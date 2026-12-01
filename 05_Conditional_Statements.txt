@@ -1,0 +1,219 @@
+CONDITIONAL STATEMENTS
+======================
+
+1. Definition
+-------------
+Conditional statements allow a program to make decisions. A block of code is
+executed depending on whether a condition is true or false.
+
+2. if statement
+---------------
+Syntax:
+    if (condition)
+    {
+        statements;
+    }
+
+EXAMPLE:
+    if (age >= 18)
+    {
+        printf("Eligible");
+    }
+
+3. if-else statement
+--------------------
+Syntax:
+    if (condition)
+    {
+        statements_if_true;
+    }
+    else
+    {
+        statements_if_false;
+    }
+
+PROGRAM: Check even or odd
+--------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n % 2 == 0)
+    {
+        printf("Even number\n");
+    }
+    else
+    {
+        printf("Odd number\n");
+    }
+
+    return 0;
+}
+
+SAMPLE INPUT:
+7
+
+OUTPUT:
+Enter a number: 7
+Odd number
+
+4. else-if ladder
+-----------------
+Used when there are multiple conditions to check in sequence.
+
+SYNTAX:
+    if (condition1)
+    {
+        statements;
+    }
+    else if (condition2)
+    {
+        statements;
+    }
+    else
+    {
+        default_statements;
+    }
+
+PROGRAM: Find grade
+-------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int marks;
+
+    printf("Enter marks: ");
+    scanf("%d", &marks);
+
+    if (marks >= 90)
+        printf("Grade A\n");
+    else if (marks >= 75)
+        printf("Grade B\n");
+    else if (marks >= 60)
+        printf("Grade C\n");
+    else if (marks >= 35)
+        printf("Pass\n");
+    else
+        printf("Fail\n");
+
+    return 0;
+}
+
+SAMPLE INPUT:
+82
+
+OUTPUT:
+Enter marks: 82
+Grade B
+
+5. Nested if
+------------
+An if statement inside another if statement is called nested if.
+
+PROGRAM: Check positive and even
+--------------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int n;
+    scanf("%d", &n);
+
+    if (n > 0)
+    {
+        if (n % 2 == 0)
+            printf("Positive even number\n");
+        else
+            printf("Positive odd number\n");
+    }
+    else
+    {
+        printf("Number is not positive\n");
+    }
+
+    return 0;
+}
+
+SAMPLE INPUT:
+8
+
+OUTPUT:
+Positive even number
+
+6. switch statement
+-------------------
+switch selects one block based on the value of an integer-like expression
+(including char and enum values).
+
+SYNTAX:
+    switch (expression)
+    {
+        case constant1:
+            statements;
+            break;
+        case constant2:
+            statements;
+            break;
+        default:
+            statements;
+    }
+
+PROGRAM: Simple menu
+--------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int choice;
+    printf("1. Add\n2. Subtract\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1:
+            printf("Addition selected\n");
+            break;
+        case 2:
+            printf("Subtraction selected\n");
+            break;
+        default:
+            printf("Invalid choice\n");
+    }
+
+    return 0;
+}
+
+SAMPLE INPUT:
+1
+
+OUTPUT:
+1. Add
+2. Subtract
+Enter choice: 1
+Addition selected
+
+7. Important points
+-------------------
+- Use == to compare values; = is assignment.
+- Conditions evaluate to true or false.
+- break prevents execution from continuing into the next switch case.
+- The default block is optional.
+
+8. Practice questions
+---------------------
+1. Find the biggest of two numbers.
+2. Find the biggest of three numbers.
+3. Check whether a year is a leap year.
+4. Check whether a number is positive, negative or zero.
+5. Create a calculator using switch.

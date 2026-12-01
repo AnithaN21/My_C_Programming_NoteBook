@@ -1,0 +1,113 @@
+INPUT AND OUTPUT OPERATIONS
+===========================
+
+1. Definition
+-------------
+Input means receiving data from the user. Output means displaying information
+to the user.
+
+C commonly uses printf() for output and scanf() for formatted input.
+
+2. printf()
+-----------
+Definition:
+printf() displays formatted text and values on the screen.
+
+SYNTAX:
+    printf("format string", variables);
+
+EXAMPLE:
+    int age = 19;
+    printf("Age = %d", age);
+
+OUTPUT:
+    Age = 19
+
+3. scanf()
+----------
+Definition:
+scanf() reads formatted input from the standard input.
+
+SYNTAX:
+    scanf("format string", &variable);
+
+The address operator & is normally required for ordinary scalar variables,
+because scanf needs the variable's address to store the input.
+
+4. Program: read and display an integer
+----------------------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int age;
+
+    printf("Enter your age: ");
+    scanf("%d", &age);
+
+    printf("Your age is %d\n", age);
+    return 0;
+}
+
+SAMPLE INPUT:
+20
+
+SAMPLE OUTPUT:
+Enter your age: 20
+Your age is 20
+
+5. Program: read two numbers and find sum
+------------------------------------------
+CODE:
+#include <stdio.h>
+
+int main()
+{
+    int a, b, sum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    sum = a + b;
+
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+
+SAMPLE INPUT:
+10 20
+
+OUTPUT:
+Enter two numbers: 10 20
+Sum = 30
+
+6. Escape sequences
+-------------------
+\n  - moves to the next line
+\t  - inserts a horizontal tab
+\\  - prints a backslash
+\"  - prints a double quotation mark
+
+7. Common format specifiers
+---------------------------
+%d  - int
+%f  - floating-point output
+%.2f - floating-point output with 2 digits after decimal
+%c  - character
+%s  - string
+%zu - size_t
+
+8. Important points
+-------------------
+- Match the format specifier with the variable type.
+- Use & with scanf for ordinary variables such as int, float and char.
+- Do not use & before a character array name when reading a string with %s.
+- scanf("%s", name) stops reading at whitespace.
+
+9. Practice questions
+---------------------
+1. Read a student's name and age, then display them.
+2. Read length and breadth and calculate rectangle area.
+3. Read three integers and print their average.
+4. Read a character and display it.
